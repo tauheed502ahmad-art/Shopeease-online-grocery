@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - ShopEase</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /*  feedback page */
+        .feedback-section {
+            padding: 2rem 7%;
+            background: #f5f5f5;
+        }
+        .feedback-section h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+        form {
+            background: #fff;
+            padding: 2rem;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            max-width: 700px;
+            margin: 0 auto;
+            border-radius: 8px;
+        }
+        fieldset {
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+            padding: 1rem;
+            border-radius: 5px;
+        }
+        legend {
+            font-weight: bold;
+            padding: 0 0.5rem;
+        }
+        label {
+            display: block;
+            margin: 0.5rem 0 0.2rem;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 0.5rem;
+            margin-bottom: 0.8rem;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        input[type="radio"], input[type="checkbox"] {
+            width: auto;
+            margin-right: 0.5rem;
+        }
+        button {
+            padding: 0.6rem 1.2rem;
+            background: var(--green);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #219150;
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <a href="index.html" class="logo"><i class="fa-solid fa-basket-shopping"></i>ShopEase</a>
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="products.html">Products</a>
+        <a href="services.html">Services</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="feedback.html">Feedback</a>
+    </nav>
+</header>
+
+<!-- FEEDBACK SECTION -->
+<section class="feedback-section">
+    <h1>Give Your Feedback</h1>
+    <form id="feedbackForm">
+        <fieldset>
+            <legend>Personal Info</legend>
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="age">Age:</label>
+            <input type="number" id="age" name="age" min="10" max="100">
+
+            <label>Gender:</label>
+            <input type="radio" id="male" name="gender" value="Male">
+            <label for="male" style="display:inline;">Male</label>
+            <input type="radio" id="female" name="gender" value="Female">
+            <label for="female" style="display:inline;">Female</label>
+        </fieldset>
+
+        <fieldset>
+            <legend>Feedback Details</legend>
+            <label for="service">Service Rating:</label>
+            <select id="service" name="service">
+                <option value="Excellent">Excellent</option>
+                <option value="Good">Good</option>
+                <option value="Average">Average</option>
+                <option value="Poor">Poor</option>
+            </select>
+
+            <label>Liked Features:</label>
+            <input type="checkbox" id="freshness" name="features" value="Freshness">
+            <label for="freshness" style="display:inline;">Freshness</label>
+            <input type="checkbox" id="delivery" name="features" value="Delivery">
+            <label for="delivery" style="display:inline;">Delivery</label>
+            <input type="checkbox" id="payment" name="features" value="Payment">
+            <label for="payment" style="display:inline;">Payment</label>
+
+            <label for="comments">Comments:</label>
+            <textarea id="comments" name="comments" rows="4" placeholder="Your feedback..."></textarea>
+        </fieldset>
+
+        <button type="submit">Submit Feedback</button>
+    </form>
+</section>
+
+<script>
+    document.getElementById('feedbackForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        if(name === "" || email === "") {
+            alert("Please fill in your Name and Email.");
+            return false;
+        }
+        alert("Thank you for your feedback, " + name + "!");
+        this.reset();
+    });
+</script>
+
+</body>
+</html>
